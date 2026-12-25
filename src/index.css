@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #F4F6F8;
+  --color-sheet: #FFFFFF;
+  --color-ink: #0E1116;
+  --color-ink-secondary: #4B5563;
+  --color-rule: #D0D7DE;
+  --color-rule-strong: #0E1116;
+  --color-cobalt: #1442B8;
+  --color-cobalt-hover: #0F3392;
+  --color-cobalt-tint: #EEF3FF;
+
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Outer hardware frame -->
+  <rect x="2" y="2" width="28" height="28" fill="#FFFFFF" stroke="#0E1116" stroke-width="2.2"/>
+  <!-- Upper slot line (the "pocket" opening) -->
+  <line x1="2" y1="11" x2="30" y2="11" stroke="#0E1116" stroke-width="2"/>
+  <!-- Shared cobalt core module seated inside the pocket -->
+  <rect x="7" y="15.5" width="18" height="9.5" fill="#1442B8"/>
+  <!-- Subtle registration pin in upper bar -->
+  <rect x="7" y="5.5" width="6" height="2" fill="#0E1116"/>
+  <rect x="23" y="5.5" width="2" height="2" fill="#1442B8"/>
+</svg>
