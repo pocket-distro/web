@@ -1,15 +1,42 @@
 @import "tailwindcss";
 
+:root {
+  color-scheme: light dark;
+  --pd-paper: #F4F6F8;
+  --pd-sheet: #FFFFFF;
+  --pd-ink: #0E1116;
+  --pd-ink-secondary: #4B5563;
+  --pd-rule: #D0D7DE;
+  --pd-rule-strong: #0E1116;
+  --pd-cobalt: #1442B8;
+  --pd-cobalt-hover: #0F3392;
+  --pd-cobalt-tint: #EEF3FF;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pd-paper: #101415;
+    --pd-sheet: #171B1E;
+    --pd-ink: #E6E9EC;
+    --pd-ink-secondary: #9BA3AE;
+    --pd-rule: #2A3036;
+    --pd-rule-strong: #E6E9EC;
+    --pd-cobalt: #4C7EFF;
+    --pd-cobalt-hover: #3B6DF0;
+    --pd-cobalt-tint: #17233D;
+  }
+}
+
 @theme {
-  --color-paper: #F4F6F8;
-  --color-sheet: #FFFFFF;
-  --color-ink: #0E1116;
-  --color-ink-secondary: #4B5563;
-  --color-rule: #D0D7DE;
-  --color-rule-strong: #0E1116;
-  --color-cobalt: #1442B8;
-  --color-cobalt-hover: #0F3392;
-  --color-cobalt-tint: #EEF3FF;
+  --color-paper: var(--pd-paper);
+  --color-sheet: var(--pd-sheet);
+  --color-ink: var(--pd-ink);
+  --color-ink-secondary: var(--pd-ink-secondary);
+  --color-rule: var(--pd-rule);
+  --color-rule-strong: var(--pd-rule-strong);
+  --color-cobalt: var(--pd-cobalt);
+  --color-cobalt-hover: var(--pd-cobalt-hover);
+  --color-cobalt-tint: var(--pd-cobalt-tint);
 
   --font-serif: "Newsreader", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -17,8 +44,42 @@
 }
 
 @layer base {
-  html {
-    background-color: var(--color-paper);
-    color: var(--color-ink);
+  html,
+  body {
+    background-color: var(--pd-paper);
+    color: var(--pd-ink);
+  }
+}
+
+/* Full-bleed Halftone Hero adapting smoothly between Light and Dark browser themes */
+.hero-halftone-img {
+  mix-blend-mode: multiply;
+}
+
+.hero-fade-overlay {
+  background: linear-gradient(
+    90deg,
+    #F4F6F8 0%,
+    rgba(244, 246, 248, 0.94) 32%,
+    rgba(244, 246, 248, 0.52) 54%,
+    rgba(244, 246, 248, 0) 76%
+  );
+}
+
+@media (prefers-color-scheme: dark) {
+  .hero-halftone-img {
+    filter: invert(1) hue-rotate(180deg) contrast(1.08) brightness(0.92);
+    mix-blend-mode: screen;
+    opacity: 0.88;
+  }
+
+  .hero-fade-overlay {
+    background: linear-gradient(
+      90deg,
+      #101415 0%,
+      rgba(16, 20, 21, 0.94) 32%,
+      rgba(16, 20, 21, 0.54) 54%,
+      rgba(16, 20, 21, 0) 76%
+    );
   }
 }

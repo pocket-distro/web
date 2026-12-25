@@ -35,15 +35,11 @@ export function Home() {
         <img
           src="/images/hero_halftone_wave.jpg"
           alt="Full-bleed monochrome and cobalt halftone dot-screen wave print artwork"
-          className="absolute inset-0 w-full h-full object-cover object-center mix-blend-multiply pointer-events-none select-none"
+          className="hero-halftone-img absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              'linear-gradient(90deg, #F4F6F8 0%, rgba(244, 246, 248, 0.94) 32%, rgba(244, 246, 248, 0.52) 54%, rgba(244, 246, 248, 0) 76%)',
-          }}
+          className="hero-fade-overlay absolute inset-0 pointer-events-none"
         />
 
         <div className="relative z-10 max-w-[1200px] mx-auto px-6 sm:px-8 w-full py-20 sm:py-24">
