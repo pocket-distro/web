@@ -7,8 +7,8 @@ export interface DocSection {
 export interface DocPage {
   slug: string;
   title: string;
-  category: 'Overview' | 'Architecture' | 'Specification';
-  status: 'Draft' | 'Planned';
+  category: 'Overview' | 'Architecture' | 'Catalog' | 'Benchmarks' | 'Specification';
+  status: 'Live' | 'Draft' | 'Pending 3-App';
   summary: string;
   sections: DocSection[];
 }
@@ -20,7 +20,7 @@ export const DOC_PAGES: DocPage[] = [
     category: 'Overview',
     status: 'Draft',
     summary:
-      'What pocket-distro is, why we build code first and spec second, and how the adapted apps fit together.',
+      'What pocket-distro is, why we build code first and spec second, and where lms-core stands right now.',
     sections: [
       {
         heading: 'One shared model pool for your Mac',
@@ -32,8 +32,8 @@ export const DOC_PAGES: DocPage[] = [
       {
         heading: 'Current milestone status',
         body: [
-          'Early speech-sharing via Swift (SharedSpeech) is working and measured on a 16 GB Apple Silicon Mac: 7 MB client memory overhead and ~160 ms warm transcription latency.',
-          'Next milestones in pocket-distro/lms-core: Milestone 1 (shared model folder), Milestone 2 (shared RAM traffic controller), Milestone 3 (shared speech & LLM service), followed by adapted releases of lms-hex-rust, lms-skyfall, and lms-jan.',
+          'Milestones 1–3 of pocket-distro/lms-core are built and tested in isolation on a 16 GB Apple Silicon Mac: model-store (shared deduplicated folder), memory-broker (shared RAM ceiling + idle unload), and model-service (shared speech service with Rust + Swift clients).',
+          'Next up: wiring the three adapted apps (lms-hex-rust, lms-skyfall, lms-jan) and running the full end-to-end 3-app Before & After benchmarks.',
         ],
       },
     ],
@@ -47,23 +47,84 @@ export const DOC_PAGES: DocPage[] = [
       'Three simple jobs inside one tiny local background service: shared storage, shared engines, and a RAM traffic controller.',
     sections: [
       {
-        heading: '1. Shared Model Folder',
+        heading: '1. Shared Model Folder (model-store)',
         body: [
           'Files are identified by SHA-256 content digest, downloaded once with resume support, verified before use, and protected by per-app claim files so cleanup never deletes weights another app needs.',
           'Each app materializes its own symlink folder with real extensions (.gguf, .onnx, .litertlm) so engines and security checks work out of the box.',
         ],
       },
       {
-        heading: '2. Shared Engines (User-Selected Models)',
+        heading: '2. Shared Engines (model-service)',
         body: [
-          'Instead of locking users to one English-only model, the user chooses which speech and text models to run — including multilingual models for Hindi and other languages.',
+          'Instead of locking users to one English-only model, the user chooses which speech and text models to run — including multilingual models for Hindi and other Indian languages.',
           'Specialized in-process models (such as Skyfall’s Gemma 4 E2B Core AI runtime) stay fast in-process while sharing storage and obeying the global RAM ceiling.',
         ],
       },
       {
-        heading: '3. RAM Traffic Controller',
+        heading: '3. RAM Traffic Controller (memory-broker)',
         body: [
-          'You set one memory ceiling for all local AI apps. Idle models sleep automatically and reload in seconds from SSD, while active apps take polite turns without freezing a 16 GB laptop.',
+          'You set one memory ceiling for all local AI apps (defaulting to half your Mac’s RAM). Idle models sleep automatically after a quiet spell and reload in seconds from SSD, while active apps take polite turns without freezing a 16 GB laptop.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'catalog',
+    title: 'Starter Model Catalog',
+    category: 'Catalog',
+    status: 'Live',
+    summary:
+      '$0/month Hugging Face pinned manifest (/catalog.json) with verified commit SHAs, byte sizes, and LFS SHA-256 digests for a 16 GB Apple Silicon Mac.',
+    sections: [
+      {
+        heading: '$0/month pinned upstream downloads',
+        body: [
+          'pocket-distro hosts zero model weights. Every entry in /catalog.json pins an exact 40-character Hugging Face commit SHA, exact byte length, and verified LFS SHA-256 digest so upstream changes can never silently swap weights.',
+          'Downloading all four starter models into the shared store totals 6.52 GiB (6,995,802,475 bytes).',
+        ],
+        code: `Slot                    Model                                   Size       License
+----------------------  --------------------------------------  ---------  ------------------------
+speech-fast-en          Parakeet Unified EN 0.6B (Q8_0)         697.5 MiB  NVIDIA Open Model License
+speech-multilingual     Whisper Large v3 Turbo (Q5_0)           547.4 MiB  MIT
+llm-daily-driver        Qwen3 4B (Q4_K_M)                       2.33 GiB   Apache-2.0
+direct-mode-app         Gemma 4 E2B Skyfall (Core AI, 4k)       2.97 GiB   Apache-2.0
+
+Machine-readable manifest: https://pocket.dhruvbhavsar.in/catalog.json`,
+      },
+      {
+        heading: 'Why two speech models?',
+        body: [
+          'Parakeet Unified English matches hex-rust’s default for ultra-fast English dictation (~70 ms warm in model-service), while Whisper Large v3 Turbo (Q5_0, 547.4 MiB) covers Hindi, Indian languages, and 90+ global languages.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'benchmarks',
+    title: 'Before & After Benchmarks',
+    category: 'Benchmarks',
+    status: 'Pending 3-App',
+    summary:
+      'Verified early measurements from lms-core Milestones 1–3 on a 16 GB Apple Silicon Mac, plus the repeatable 3-app Before vs. After protocol.',
+    sections: [
+      {
+        heading: 'Already measured (16 GB Apple Silicon, macOS 27.2.1)',
+        body: [
+          'We only publish numbers directly measured on real hardware. Milestones 1–3 have been benchmarked in isolation; full 3-app (Hex + Skyfall + Jan) Before vs. After benchmarks will be added as soon as app integrations ship.',
+        ],
+        code: `Test                                           Measured Result
+---------------------------------------------  ----------------------------------------
+Hex speech-sharing client RAM overhead         7 MB (4 MB in Rust+Swift service test)
+model-service warm speech (Parakeet 0.7 GB)    ~70 ms solo / 135 ms median concurrent
+model-service warm speech (Cohere 2.4 GB)      ~160 ms solo / 303 ms median concurrent
+Concurrent speech accuracy                     120/120 (Hex) · 40/40 (model-service)
+Import 2.4 GB model via APFS clone             0.9 s, ~1 MB extra disk space
+Two llama.cpp servers w/ mmap (Qwen3 4B)       +0.5–0.6 GB vs 3.1–3.4 GB unmapped`,
+      },
+      {
+        heading: 'Pending 3-App Before vs. After Protocol',
+        body: [
+          'Every release will compare stock Hex + Skyfall + Jan (Before) against lms-hex-rust + lms-skyfall + lms-jan (After) on a 16 GB Apple Silicon Mac using du -sh for physical disk footprint, vm_stat + footprint for unified RAM and swap pressure, idle TTL unload verification, and concurrent speech/LLM latency.',
         ],
       },
     ],
