@@ -7,7 +7,7 @@ export interface DocSection {
 export interface DocPage {
   slug: string;
   title: string;
-  category: 'Overview' | 'Architecture' | 'Catalog' | 'Benchmarks' | 'Specification';
+  category: 'Overview' | 'Architecture' | 'Catalog' | 'Suite' | 'Benchmarks' | 'Specification';
   status: 'Live' | 'Draft' | 'Pending 3-App';
   summary: string;
   sections: DocSection[];
@@ -74,13 +74,13 @@ export const DOC_PAGES: DocPage[] = [
     category: 'Catalog',
     status: 'Live',
     summary:
-      '$0/month Hugging Face pinned manifest (/catalog.json) with verified commit SHAs, byte sizes, and LFS SHA-256 digests for a 16 GB Apple Silicon Mac.',
+      '$0/month Hugging Face pinned manifest (/catalog.json v2.0.0) covering LLM, STT, and TTS with verified commit SHAs, byte sizes, and LFS SHA-256 digests for a 16 GB Apple Silicon Mac.',
     sections: [
       {
         heading: '$0/month pinned upstream downloads',
         body: [
           'pocket-distro hosts zero model weights. Every entry in /catalog.json pins an exact 40-character Hugging Face commit SHA, exact byte length, and verified LFS SHA-256 digest so upstream changes can never silently swap weights.',
-          'Downloading all four starter models into the shared store totals 6.52 GiB (6,995,802,475 bytes).',
+          'Catalog v2.0.0 covers all three shared capabilities (LLM, STT, TTS). Downloading all six starter models (including Kokoro voice and Piper config companion files) totals 6.66 GiB (7,151,892,010 bytes).',
         ],
         code: `Slot                    Model                                   Size       License
 ----------------------  --------------------------------------  ---------  ------------------------
@@ -88,13 +88,58 @@ speech-fast-en          Parakeet Unified EN 0.6B (Q8_0)         697.5 MiB  NVIDI
 speech-multilingual     Whisper Large v3 Turbo (Q5_0)           547.4 MiB  MIT
 llm-daily-driver        Qwen3 4B (Q4_K_M)                       2.33 GiB   Apache-2.0
 direct-mode-app         Gemma 4 E2B Skyfall (Core AI, 4k)       2.97 GiB   Apache-2.0
+tts-default             Kokoro-82M v1.0 ONNX (INT8 + af_heart)  88.6 MiB   Apache-2.0
+tts-light               Piper EN-US Lessac Medium (ONNX + json) 60.3 MiB   MIT
 
+Total (6 models + companion voice/config): 6.66 GiB (7,151,892,010 bytes)
 Machine-readable manifest: https://pocket.dhruvbhavsar.in/catalog.json`,
       },
       {
-        heading: 'Why two speech models?',
+        heading: 'Why two speech models and two TTS models?',
         body: [
           'Parakeet Unified English matches hex-rust’s default for ultra-fast English dictation (~70 ms warm in model-service), while Whisper Large v3 Turbo (Q5_0, 547.4 MiB) covers Hindi, Indian languages, and 90+ global languages.',
+          'For text-to-speech, Kokoro-82M v1.0 ONNX (INT8, 88.1 MiB + 510 KiB default af_heart voice) delivers natural voice synthesis shared across AnythingLLM, Voicebox, Audiblez, and RealtimeVoiceChat, while Piper EN-US Lessac Medium (60.3 MiB) provides an ultra-light MIT-licensed fallback.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'suite',
+    title: 'Top 10 Suite & LMS Studio',
+    category: 'Suite',
+    status: 'Draft',
+    summary:
+      'All 10 permissive (MIT / Apache-2.0) local AI desktop apps wired across Waves 1–3, managed from one 3-tab LMS Studio control panel.',
+    sections: [
+      {
+        heading: 'Top 10 Suite (Waves 1–3)',
+        body: [
+          'Every app in the pocket-distro suite uses MIT or Apache-2.0 source licensing and shares weights across LLM (7 apps), STT (8 apps), and TTS (4 apps). The canonical machine-readable list lives in the suite array of /catalog.json.',
+        ],
+        code: `Wave  App                Upstream                       License     Caps
+----  -----------------  -----------------------------  ----------  -------------
+1     Hex                anomalyco/hex                  MIT         STT, LLM
+1     Skyfall            PycKamil/skyfall               MIT         STT, LLM
+1     Jan                janhq/jan                      Apache-2.0  LLM
+2     AnythingLLM        Mintplex-Labs/anything-llm     MIT         LLM, STT, TTS
+2     Voicebox           jamiepine/voicebox             MIT*        TTS, STT, LLM
+2     Handy              cjpais/Handy                   MIT         STT
+2     Meetily            Zackriya-Solutions/meetily     MIT         STT, LLM
+3     Vibe               thewh1teagle/vibe              MIT         STT
+3     Audiblez           santinic/audiblez              MIT*        TTS
+3     RealtimeVoiceChat  KoljaB/RealtimeVoiceChat       Apache-2.0  LLM, STT, TTS
+
+* Note: Voicebox source is MIT (official installers bundle GPL-3.0/LGPL deps;
+  routing TTS/STT via lms-core keeps core integration clean). Audiblez source is
+  MIT; Kokoro-82M weights are Apache-2.0.`,
+      },
+      {
+        heading: 'LMS Studio — 3-tab control panel',
+        body: [
+          'LMS Studio reads the same /catalog.json manifest as pocket.dhruvbhavsar.in and organizes daily management into three focused tabs:',
+          '1. Models — Browse, download, verify SHA-256 digests, and remove shared LLM, STT, and TTS weights inside LocalModelStore.',
+          '2. Suite — See all 10 pocket-distro apps across Waves 1–3, which capabilities each consumes, and whether each app is claiming shared weights.',
+          '3. Memory — Configure the global RAM ceiling, idle unload TTL, and inspect live loaded models controlled by memory-broker.',
         ],
       },
     ],

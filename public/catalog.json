@@ -1,8 +1,9 @@
 {
-  "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-25T12:24:55Z",
+  "schemaVersion": "2.0.0",
+  "updatedAt": "2026-12-27T11:20:00Z",
   "targetHardware": "16 GB Apple Silicon Mac",
   "hostingCostMonthlyUsd": 0,
+  "capabilities": ["llm", "stt", "tts"],
   "models": [
     {
       "id": "parakeet-unified-en-0.6b-q8_0",
@@ -79,6 +80,176 @@
       "languages": ["en"],
       "usedBy": ["lms-skyfall"],
       "notes": "Direct-mode Skyfall Core AI model (.litertlm) pinned to the exact revision and SHA-256 used by upstream Skyfall."
+    },
+    {
+      "id": "kokoro-82m-v1.0-onnx-int8",
+      "slot": "tts-default",
+      "name": "Kokoro-82M v1.0 ONNX (INT8 Quantized)",
+      "task": "text-to-speech",
+      "format": "onnx",
+      "quantization": "INT8",
+      "repo": "onnx-community/Kokoro-82M-v1.0-ONNX",
+      "commit": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+      "path": "onnx/model_quantized.onnx",
+      "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/onnx/model_quantized.onnx",
+      "bytes": 92361116,
+      "sha256": "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478",
+      "companions": [
+        {
+          "role": "voice",
+          "path": "voices/af_heart.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/af_heart.bin",
+          "bytes": 522240,
+          "sha256": "d583ccff3cdca2f7fae535cb998ac07e9fcb90f09737b9a41fa2734ec44a8f0b"
+        }
+      ],
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "languages": ["en"],
+      "usedBy": ["lms-anything-llm", "lms-voicebox", "lms-audiblez", "lms-realtime-voice-chat"],
+      "notes": "Primary shared TTS engine (~88.1 MiB INT8 ONNX + 510 KiB default af_heart voice embedding; 55 voices available in repo)."
+    },
+    {
+      "id": "piper-en-us-lessac-medium-onnx",
+      "slot": "tts-light",
+      "name": "Piper EN-US Lessac Medium (ONNX)",
+      "task": "text-to-speech",
+      "format": "onnx",
+      "quantization": "ONNX (medium)",
+      "repo": "rhasspy/piper-voices",
+      "commit": "6992629d6fdfcf57cbf19cae34e747a532a390f6",
+      "path": "en/en_US/lessac/medium/en_US-lessac-medium.onnx",
+      "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/en/en_US/lessac/medium/en_US-lessac-medium.onnx",
+      "bytes": 63201294,
+      "sha256": "5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f",
+      "companions": [
+        {
+          "role": "config",
+          "path": "en/en_US/lessac/medium/en_US-lessac-medium.onnx.json",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/en/en_US/lessac/medium/en_US-lessac-medium.onnx.json",
+          "bytes": 4885,
+          "sha256": "efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0"
+        }
+      ],
+      "license": "MIT",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "languages": ["en"],
+      "usedBy": ["lms-anything-llm", "lms-realtime-voice-chat"],
+      "notes": "Ultra-light fallback TTS model (~60.3 MiB ONNX + 4.8 KiB JSON config) for low-latency CPU synthesis."
+    }
+  ],
+  "suite": [
+    {
+      "rank": 1,
+      "repo": "pocket-distro/lms-hex-rust",
+      "upstream": "anomalyco/hex",
+      "name": "Hex",
+      "license": "MIT",
+      "stack": "Rust",
+      "capabilities": ["stt", "llm"],
+      "wave": 1,
+      "status": "in-progress"
+    },
+    {
+      "rank": 2,
+      "repo": "pocket-distro/lms-skyfall",
+      "upstream": "PycKamil/skyfall",
+      "name": "Skyfall",
+      "license": "MIT",
+      "stack": "Swift",
+      "capabilities": ["stt", "llm"],
+      "wave": 1,
+      "status": "in-progress"
+    },
+    {
+      "rank": 3,
+      "repo": "pocket-distro/lms-jan",
+      "upstream": "janhq/jan",
+      "name": "Jan",
+      "license": "Apache-2.0",
+      "stack": "Tauri (Rust) + React",
+      "capabilities": ["llm"],
+      "wave": 1,
+      "status": "in-progress"
+    },
+    {
+      "rank": 4,
+      "repo": "pocket-distro/lms-anything-llm",
+      "upstream": "Mintplex-Labs/anything-llm",
+      "name": "AnythingLLM",
+      "license": "MIT",
+      "stack": "Electron + Node + React",
+      "capabilities": ["llm", "stt", "tts"],
+      "wave": 2,
+      "status": "planned"
+    },
+    {
+      "rank": 5,
+      "repo": "pocket-distro/lms-voicebox",
+      "upstream": "jamiepine/voicebox",
+      "name": "Voicebox",
+      "license": "MIT",
+      "stack": "Tauri (Rust) + React + Python (FastAPI)",
+      "capabilities": ["tts", "stt", "llm"],
+      "wave": 2,
+      "status": "planned",
+      "licenseNote": "Source is MIT; official prebuilt binaries bundle third-party GPL-3.0/LGPL deps. Routing TTS/STT through lms-core keeps core integration clean."
+    },
+    {
+      "rank": 6,
+      "repo": "pocket-distro/lms-handy",
+      "upstream": "cjpais/Handy",
+      "name": "Handy",
+      "license": "MIT",
+      "stack": "Tauri (Rust) + React",
+      "capabilities": ["stt"],
+      "wave": 2,
+      "status": "planned"
+    },
+    {
+      "rank": 7,
+      "repo": "pocket-distro/lms-meetily",
+      "upstream": "Zackriya-Solutions/meetily",
+      "name": "Meetily",
+      "license": "MIT",
+      "stack": "Tauri (Rust) + React/Next.js",
+      "capabilities": ["stt", "llm"],
+      "wave": 2,
+      "status": "planned"
+    },
+    {
+      "rank": 8,
+      "repo": "pocket-distro/lms-vibe",
+      "upstream": "thewh1teagle/vibe",
+      "name": "Vibe",
+      "license": "MIT",
+      "stack": "Tauri (Rust) + React",
+      "capabilities": ["stt"],
+      "wave": 3,
+      "status": "planned"
+    },
+    {
+      "rank": 9,
+      "repo": "pocket-distro/lms-audiblez",
+      "upstream": "santinic/audiblez",
+      "name": "Audiblez",
+      "license": "MIT",
+      "stack": "Python + wxPython",
+      "capabilities": ["tts"],
+      "wave": 3,
+      "status": "planned",
+      "licenseNote": "App source is MIT; Kokoro-82M model weights are Apache-2.0."
+    },
+    {
+      "rank": 10,
+      "repo": "pocket-distro/lms-realtime-voice-chat",
+      "upstream": "KoljaB/RealtimeVoiceChat",
+      "name": "RealtimeVoiceChat",
+      "license": "Apache-2.0",
+      "stack": "Python + Web (WebSockets)",
+      "capabilities": ["llm", "stt", "tts"],
+      "wave": 3,
+      "status": "planned"
     }
   ]
 }
