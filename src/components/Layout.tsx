@@ -25,6 +25,14 @@ export function Layout() {
               lms-core
             </a>
             <NavLink
+              to="/downloads"
+              className={({ isActive }) =>
+                isActive ? 'text-ink font-semibold' : 'hover:text-ink transition-colors'
+              }
+            >
+              Downloads
+            </NavLink>
+            <NavLink
               to="/docs"
               className={({ isActive }) =>
                 isActive ? 'text-ink font-semibold' : 'hover:text-ink transition-colors'
@@ -44,8 +52,14 @@ export function Layout() {
 
           <div className="flex items-center gap-3">
             <Link
+              to="/downloads"
+              className="md:hidden font-mono text-[13px] font-medium px-2.5 py-2 text-ink-secondary hover:text-ink"
+            >
+              Downloads
+            </Link>
+            <Link
               to="/docs"
-              className="md:hidden font-mono text-[13px] font-medium px-3 py-2 text-ink-secondary hover:text-ink"
+              className="md:hidden font-mono text-[13px] font-medium px-2.5 py-2 text-ink-secondary hover:text-ink"
             >
               Docs
             </Link>
@@ -100,6 +114,9 @@ export function Layout() {
             >
               pocket-distro/lms-core
             </a>
+            <Link to="/downloads" className="hover:text-ink underline underline-offset-4">
+              Downloads
+            </Link>
             <Link to="/docs" className="hover:text-ink underline underline-offset-4">
               Docs
             </Link>

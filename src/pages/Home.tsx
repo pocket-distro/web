@@ -53,12 +53,12 @@ export function Home() {
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <a
-                href="#apps"
+              <Link
+                to="/downloads"
                 className="px-6 py-3 bg-cobalt text-white text-[14px] font-semibold hover:bg-cobalt-hover transition-colors"
               >
-                Browse Apps
-              </a>
+                Download Suite
+              </Link>
               <Link
                 to="/docs"
                 className="px-6 py-3 border border-rule-strong bg-sheet text-ink text-[14px] font-semibold hover:bg-paper transition-colors"
